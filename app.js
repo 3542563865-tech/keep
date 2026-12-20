@@ -2,7 +2,7 @@
    注意：index.html 仍使用内嵌版本，直接打开即可用；改这里不会自动影响 index.html。
    若要让修改生效：把改好的内容贴回 index.html 对应的 <script>...</script> 之间，
    或把 index.html 里的内嵌脚本替换为 <script src="app.js"></script>（注意段间顺序）。
-   页面标识位于 index.html，本次导出与页面文案保持一致。 */
+   演示数据标注在 index.html 各页 .demo-foot / .pill-demo 处，本次导出未作任何改动。 */
 
 /* ===== index.html 内嵌 <script> 第 1 段 ===== */
 /* 加载看门狗：主脚本因网络中断或浏览器太旧没跑起来时，给出明确提示，
@@ -684,7 +684,7 @@ tabBtns.forEach(function (btn) {
   });
 });
 
-/* ---------- 随机跑步数据 ---------- */
+/* ---------- 随机演示跑步数据（第一版的样子，区域带“演示数据”标注） ---------- */
 /* 设置（我的页最下面）：页面风格/布局、图表类型、公里数。默认每日至少 5 公里、每周休息 2 天 */
 var settings = {
   theme: "system", layout: "comfortable", chart: "pie",
@@ -717,7 +717,7 @@ function mondayStart(ts) {
   day.setDate(day.getDate() - ((day.getDay() + 6) % 7));
   return day.getTime();
 }
-/* 近 365 天跑步数据：每个自然周休息 settings.restDays 天（默认 2 天），
+/* 近 365 天演示数据：每个自然周休息 settings.restDays 天（默认 2 天），
    跑步日至少 settings.dailyKm 公里（默认 5 公里），公里数不冲太高；今天一定是跑步日 */
 function generateDemo() {
   var now = new Date(), dayMs = 86400000;
@@ -909,7 +909,7 @@ function renderDemo() {
 
   $("demo-recent").innerHTML = runs.length ? runs.slice(0, 3).map(function (r) {
     return runRow(r, runs.indexOf(r));
-  }).join("") : '<p class="empty-note">还没有跑步记录，可在「我的 · 管理」里重新生成数据</p>';
+  }).join("") : '<p class="empty-note">还没有跑步记录，可在「我的 · 管理」里重新生成演示数据</p>';
   wireRunRows($("demo-recent"));
   renderRecords(currentRecordRange, true);
   renderAnalysis(currentAnalysisRange);
@@ -965,7 +965,7 @@ function dietEntry(log, key, create) {
   if (entry && !entry.manual) entry.manual = emptyFoodCounts();
   return entry || null;
 }
-/* 每日随机份数：由日期确定，同一天开关来回切换结果不变 */
+/* 每日随机演示份数：由日期确定，同一天开关来回切换结果不变 */
 function randomFoodForDate(key) {
   var seed = 0;
   for (var i = 0; i < key.length; i++) seed = (seed * 31 + key.charCodeAt(i)) >>> 0;
@@ -987,7 +987,7 @@ function ensureFoodRandomToday() {
     saveDietLog(log);
   }
 }
-/* 某日显示份数 = 手动 +（随机开关开着时的随机份数） */
+/* 某日显示份数 = 手动 +（随机开关开着时的随机演示份数） */
 function foodCountsFor(log, key) {
   var entry = dietEntry(log, key, false);
   var counts = emptyFoodCounts(), manualTotal = 0, randomTotal = 0;
@@ -1017,7 +1017,7 @@ function renderFood() {
   });
   $("food-total").textContent = todayFood.total;
   $("food-note").textContent = dietRandomOn()
-    ? "每日随机生成已开启：今日含随机 " + todayFood.randomTotal + " 份，手动点「+1」另记 " +
+    ? "每日随机生成已开启：今日含随机演示 " + todayFood.randomTotal + " 份，手动点「+1」另记 " +
       todayFood.manualTotal + " 份。每天自动从 0 开始，按日期保存。"
     : "点「+1」记一份，每天自动从 0 开始，按日期保存。每日随机生成已关闭，只显示手动记录。";
   var keys = Object.keys(log.dates).sort().reverse().filter(function (key) {
@@ -1027,12 +1027,12 @@ function renderFood() {
     var f = foodCountsFor(log, key);
     return '<div class="food-hist-row"><p class="fh-date">' + fmtFoodDate(key) +
       ' · 合计 ' + f.total + ' 份</p><p class="fh-detail">' + foodDetailText(f.counts) +
-      (f.randomTotal ? "（含随机 " + f.randomTotal + " 份）" : "") + "</p></div>";
+      (f.randomTotal ? "（含随机演示 " + f.randomTotal + " 份）" : "") + "</p></div>";
   }).join("") : '<p class="empty-note">还没有饮食记录，点上面的「+1」记今日吃了什么</p>';
   var sw = $("switch-food-random");
   sw.setAttribute("aria-checked", dietRandomOn() ? "true" : "false");
   $("food-random-note").textContent = dietRandomOn()
-    ? "已开启：每天自动随机生成份数，手动「+1」会加在上面。"
+    ? "已开启：每天自动随机生成演示份数，手动「+1」会加在上面。"
     : "已关闭：饮食记录只保留手动点「+1」的数据。";
 }
 document.querySelectorAll("[data-food]").forEach(function (btn) {
@@ -1095,7 +1095,7 @@ function renderHistoryMgmt() {
     var f = foodCountsFor(log, key);
     return '<div class="hist-row"><div class="hist-main"><p class="ht">' + fmtFoodDate(key) +
       " · 合计 " + f.total + ' 份</p><p class="hs">' + foodDetailText(f.counts) +
-      (f.randomTotal ? "（含随机 " + f.randomTotal + " 份）" : "") + '</p></div>' +
+      (f.randomTotal ? "（含随机演示 " + f.randomTotal + " 份）" : "") + '</p></div>' +
       '<button type="button" class="hist-del" data-del-food="' + key + '" aria-label="删除' +
       fmtFoodDate(key) + '饮食记录">删除</button></div>';
   }).join("") : '<p class="empty-note">没有饮食记录</p>';
@@ -1147,7 +1147,7 @@ wireClearButton("btn-clear-runs", "一键清空跑步记录", function () {
   if (demo) demo.runs = [];
   selectedType = null;
   renderDemo();
-  $("hist-note").textContent = "跑步记录已清空。想恢复数据，点下面的「随机生成数据」。";
+  $("hist-note").textContent = "跑步记录已清空。想恢复演示数据，点下面的「随机生成演示数据」。";
 });
 wireClearButton("btn-clear-food", "一键清空饮食记录", function () {
   clearAllFood();
@@ -1597,7 +1597,7 @@ $("btn-apply-km").addEventListener("click", function () {
     settings.restDays + " 天重新生成，首页、记录和分析已更新。");
 });
 $("btn-regen").addEventListener("click", function () {
-  regenerate("regen-note", "已重新生成，首页、记录、分析里的数据和「我的」页饮食数据已更新。");
+  regenerate("regen-note", "已重新生成，首页、记录、分析里的演示数据和「我的」页饮食数据已更新。");
 });
 renderSettings();
 renderFood();

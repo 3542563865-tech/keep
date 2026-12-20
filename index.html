@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>keep运动</title>
-<meta name="description" content="keep运动跑步记录">
+<meta name="description" content="keep运动跑步记录（演示数据）">
 <link rel="manifest" href="assets/manifest.webmanifest">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
@@ -99,6 +99,10 @@
   .pagehead .row{display:flex;align-items:center;gap:10px}
   .pagehead h1{font-size:28px;font-weight:700;margin:0}
   .pagehead .sub{color:var(--dim);font-size:13.5px;margin:3px 0 0}
+  .pill-demo{
+    font-size:10px;font-weight:400;color:var(--dim);opacity:.55;letter-spacing:.02em;
+  }
+  .demo-foot{text-align:right;margin:14px 2px 0;line-height:1}
   .card{background:var(--card);border-radius:20px;padding:18px;margin-top:14px}
   .card h2{font-size:16px;font-weight:600;margin:0}
   .card .hint{color:var(--dim);font-size:13px;margin:3px 0 0}
@@ -383,7 +387,7 @@
     <p class="fineprint" id="pubkey-note"></p>
   </section>
 
-  <!-- ===== 主界面 ===== -->
+  <!-- ===== 主界面（第一版：随机演示跑步数据，带演示标注） ===== -->
   <main id="screen-app" class="hidden">
 
     <!-- 首页 -->
@@ -432,6 +436,7 @@
         <div class="left"><h2>最近记录</h2></div>
       </div>
       <div class="card" id="demo-recent" style="padding-top:6px;padding-bottom:6px"></div>
+      <p class="demo-foot"><span class="pill-demo"></span></p>
     </section>
 
     <!-- 记录 -->
@@ -482,6 +487,7 @@
 
       <div class="section-head"><div class="left"><h2>饮食历史</h2></div></div>
       <div class="card" id="food-history" style="padding-top:6px;padding-bottom:6px"></div>
+      <p class="demo-foot"><span class="pill-demo"></span></p>
     </section>
 
     <!-- 分析 -->
@@ -519,6 +525,7 @@
         </div>
         <p class="pie-note">按各类型累计距离绘制，图表样式在「我的 · 管理」里换。点按任意一类，看它近 30 天每天跑了多少。</p>
       </div>
+      <p class="demo-foot"><span class="pill-demo"></span></p>
     </section>
 
     <!-- 我的 -->
@@ -600,7 +607,7 @@
 
         <h3 class="mgmt-sub">饮食记录 · 每日随机生成</h3>
         <div class="set-row" style="border-top:0">
-          <span class="sn">每日随机生成<span class="sd">开启后，每天自动给饮食记录随机生成数据；关闭后只保留手动点「+1」的数据</span></span>
+          <span class="sn">每日随机生成<span class="sd">开启后，每天自动给饮食记录随机生成演示数据；关闭后只保留手动点「+1」的数据</span></span>
           <button type="button" class="switch" id="switch-food-random" role="switch" aria-checked="false" aria-label="饮食记录每日随机生成"></button>
         </div>
         <p class="hint" id="food-random-note" style="margin:4px 0 0"></p>
@@ -689,11 +696,12 @@
           <button type="button" class="btn" id="btn-apply-km" style="margin-top:14px">按这个公里数重新生成</button>
           <p class="hint" id="settings-note" style="margin:12px 0 0"></p>
         </div>
-        <h3 class="mgmt-sub">数据管理</h3>
-        <p class="hint" id="mgmt-hint">重新随机生成首页、记录、分析里的跑步数据，和「我的」页的饮食数据。</p>
-        <button type="button" class="btn" id="btn-regen">随机生成数据</button>
+        <h3 class="mgmt-sub">演示数据</h3>
+        <p class="hint" id="mgmt-hint">重新随机生成首页、记录、分析里的演示跑步数据，和「我的」页的饮食数据。</p>
+        <button type="button" class="btn" id="btn-regen">随机生成演示数据</button>
         <p class="hint" id="regen-note" style="margin:12px 0 0"></p>
       </div>
+      <p class="demo-foot"><span class="pill-demo"></span></p>
     </section>
   </main>
 </div>
@@ -732,6 +740,7 @@
     <div class="stat-grid" id="sheet-stats"></div>
     <h2 style="font-size:16px;margin:22px 0 4px">每公里配速</h2>
     <div id="sheet-splits"></div>
+    <p class="demo-foot"><span class="pill-demo"></span></p>
   </div>
 </div>
 
@@ -766,6 +775,7 @@
     <div class="cat-week" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
     <div class="cat-grid" id="cat-grid"></div>
     <div class="cat-detail" id="cat-detail"></div>
+    <p class="demo-foot"><span class="pill-demo"></span></p>
   </div>
 </div>
 
@@ -1449,7 +1459,7 @@ tabBtns.forEach(function (btn) {
   });
 });
 
-/* ---------- 随机跑步数据 ---------- */
+/* ---------- 随机演示跑步数据（第一版的样子，区域带“演示数据”标注） ---------- */
 /* 设置（我的页最下面）：页面风格/布局、图表类型、公里数。默认每日至少 5 公里、每周休息 2 天 */
 var settings = {
   theme: "system", layout: "comfortable", chart: "pie",
@@ -1482,7 +1492,7 @@ function mondayStart(ts) {
   day.setDate(day.getDate() - ((day.getDay() + 6) % 7));
   return day.getTime();
 }
-/* 近 365 天跑步数据：每个自然周休息 settings.restDays 天（默认 2 天），
+/* 近 365 天演示数据：每个自然周休息 settings.restDays 天（默认 2 天），
    跑步日至少 settings.dailyKm 公里（默认 5 公里），公里数不冲太高；今天一定是跑步日 */
 function generateDemo() {
   var now = new Date(), dayMs = 86400000;
@@ -1674,7 +1684,7 @@ function renderDemo() {
 
   $("demo-recent").innerHTML = runs.length ? runs.slice(0, 3).map(function (r) {
     return runRow(r, runs.indexOf(r));
-  }).join("") : '<p class="empty-note">还没有跑步记录，可在「我的 · 管理」里重新生成数据</p>';
+  }).join("") : '<p class="empty-note">还没有跑步记录，可在「我的 · 管理」里重新生成演示数据</p>';
   wireRunRows($("demo-recent"));
   renderRecords(currentRecordRange, true);
   renderAnalysis(currentAnalysisRange);
@@ -1730,7 +1740,7 @@ function dietEntry(log, key, create) {
   if (entry && !entry.manual) entry.manual = emptyFoodCounts();
   return entry || null;
 }
-/* 每日随机份数：由日期确定，同一天开关来回切换结果不变 */
+/* 每日随机演示份数：由日期确定，同一天开关来回切换结果不变 */
 function randomFoodForDate(key) {
   var seed = 0;
   for (var i = 0; i < key.length; i++) seed = (seed * 31 + key.charCodeAt(i)) >>> 0;
@@ -1752,7 +1762,7 @@ function ensureFoodRandomToday() {
     saveDietLog(log);
   }
 }
-/* 某日显示份数 = 手动 +（随机开关开着时的随机份数） */
+/* 某日显示份数 = 手动 +（随机开关开着时的随机演示份数） */
 function foodCountsFor(log, key) {
   var entry = dietEntry(log, key, false);
   var counts = emptyFoodCounts(), manualTotal = 0, randomTotal = 0;
@@ -1782,7 +1792,7 @@ function renderFood() {
   });
   $("food-total").textContent = todayFood.total;
   $("food-note").textContent = dietRandomOn()
-    ? "每日随机生成已开启：今日含随机 " + todayFood.randomTotal + " 份，手动点「+1」另记 " +
+    ? "每日随机生成已开启：今日含随机演示 " + todayFood.randomTotal + " 份，手动点「+1」另记 " +
       todayFood.manualTotal + " 份。每天自动从 0 开始，按日期保存。"
     : "点「+1」记一份，每天自动从 0 开始，按日期保存。每日随机生成已关闭，只显示手动记录。";
   var keys = Object.keys(log.dates).sort().reverse().filter(function (key) {
@@ -1792,12 +1802,12 @@ function renderFood() {
     var f = foodCountsFor(log, key);
     return '<div class="food-hist-row"><p class="fh-date">' + fmtFoodDate(key) +
       ' · 合计 ' + f.total + ' 份</p><p class="fh-detail">' + foodDetailText(f.counts) +
-      (f.randomTotal ? "（含随机 " + f.randomTotal + " 份）" : "") + "</p></div>";
+      (f.randomTotal ? "（含随机演示 " + f.randomTotal + " 份）" : "") + "</p></div>";
   }).join("") : '<p class="empty-note">还没有饮食记录，点上面的「+1」记今日吃了什么</p>';
   var sw = $("switch-food-random");
   sw.setAttribute("aria-checked", dietRandomOn() ? "true" : "false");
   $("food-random-note").textContent = dietRandomOn()
-    ? "已开启：每天自动随机生成份数，手动「+1」会加在上面。"
+    ? "已开启：每天自动随机生成演示份数，手动「+1」会加在上面。"
     : "已关闭：饮食记录只保留手动点「+1」的数据。";
 }
 document.querySelectorAll("[data-food]").forEach(function (btn) {
@@ -1860,7 +1870,7 @@ function renderHistoryMgmt() {
     var f = foodCountsFor(log, key);
     return '<div class="hist-row"><div class="hist-main"><p class="ht">' + fmtFoodDate(key) +
       " · 合计 " + f.total + ' 份</p><p class="hs">' + foodDetailText(f.counts) +
-      (f.randomTotal ? "（含随机 " + f.randomTotal + " 份）" : "") + '</p></div>' +
+      (f.randomTotal ? "（含随机演示 " + f.randomTotal + " 份）" : "") + '</p></div>' +
       '<button type="button" class="hist-del" data-del-food="' + key + '" aria-label="删除' +
       fmtFoodDate(key) + '饮食记录">删除</button></div>';
   }).join("") : '<p class="empty-note">没有饮食记录</p>';
@@ -1912,7 +1922,7 @@ wireClearButton("btn-clear-runs", "一键清空跑步记录", function () {
   if (demo) demo.runs = [];
   selectedType = null;
   renderDemo();
-  $("hist-note").textContent = "跑步记录已清空。想恢复数据，点下面的「随机生成数据」。";
+  $("hist-note").textContent = "跑步记录已清空。想恢复演示数据，点下面的「随机生成演示数据」。";
 });
 wireClearButton("btn-clear-food", "一键清空饮食记录", function () {
   clearAllFood();
@@ -2362,7 +2372,7 @@ $("btn-apply-km").addEventListener("click", function () {
     settings.restDays + " 天重新生成，首页、记录和分析已更新。");
 });
 $("btn-regen").addEventListener("click", function () {
-  regenerate("regen-note", "已重新生成，首页、记录、分析里的数据和「我的」页饮食数据已更新。");
+  regenerate("regen-note", "已重新生成，首页、记录、分析里的演示数据和「我的」页饮食数据已更新。");
 });
 renderSettings();
 renderFood();
