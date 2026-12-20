@@ -86,10 +86,6 @@
   .pagehead .row{display:flex;align-items:center;gap:10px}
   .pagehead h1{font-size:28px;font-weight:700;margin:0}
   .pagehead .sub{color:var(--dim);font-size:13.5px;margin:3px 0 0}
-  .pill-demo{
-    font-size:10px;font-weight:400;color:var(--dim);opacity:.55;letter-spacing:.02em;
-  }
-  .demo-foot{text-align:right;margin:14px 2px 0;line-height:1}
   .card{background:var(--card);border-radius:20px;padding:18px;margin-top:14px}
   .card h2{font-size:16px;font-weight:600;margin:0}
   .card .hint{color:var(--dim);font-size:13px;margin:3px 0 0}
