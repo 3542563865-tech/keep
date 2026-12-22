@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>运动记录</title>
 <meta name="description" content="运动跑步记录">
@@ -57,7 +57,7 @@
   html[data-layout="large"] .card{padding:22px;margin-top:18px}
   html[data-layout="large"] .tile{padding:18px 14px}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0}
+  html,body{margin:0;padding:0;touch-action:pan-x pan-y}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;
     background:var(--bg); color:var(--text);
@@ -271,6 +271,12 @@
   .set-row:first-of-type{border-top:0}
   .set-row .sn{font-size:14.5px;font-weight:600}
   .set-row .sd{display:block;font-size:12px;color:var(--dim);font-weight:400;margin-top:1px}
+  .verification-top-btn{width:100%;min-height:66px;margin-top:14px;padding:12px 14px;border:1px solid rgba(255,90,0,.42);border-radius:16px;background:linear-gradient(135deg,rgba(255,90,0,.12),rgba(255,90,0,.04));color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;box-shadow:0 4px 14px rgba(255,90,0,.1)}
+  .verification-top-btn:active{background:rgba(255,90,0,.2)}
+  .verification-top-main{display:flex;align-items:center;gap:10px;min-width:0}
+  .verification-top-icon{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--primary);color:#fff;font-size:18px;font-weight:700;flex:none}
+  .verification-top-main b{display:block;font-size:15px}
+  .verification-top-main small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
   .verification-entry{width:100%;border:0;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}
   .verification-entry .verification-status{color:var(--dim);font-size:13px;font-weight:600;white-space:nowrap}
   .verification-entry .verification-status.is-verified{color:var(--tertiary)}
@@ -561,6 +567,10 @@
             <p class="meta" id="profile-meta">点头像换照片，点名字改名字</p>
           </div>
         </div>
+        <button type="button" class="verification-top-btn" id="btn-verification" aria-label="身份验证，未验证">
+          <span class="verification-top-main"><span class="verification-top-icon" aria-hidden="true">✓</span><span><b>身份验证</b><small>验证后显示已实名徽章</small></span></span>
+          <span><span class="verification-status" id="verification-status">未验证</span><span class="chev" aria-hidden="true">›</span></span>
+        </button>
         <p class="profile-note" id="profile-note" role="status"></p>
       </div>
 
@@ -623,13 +633,6 @@
         <p class="hint" id="food-random-note" style="margin:4px 0 0"></p>
 
         <h3 class="mgmt-sub" id="mgmt-settings-anchor">设置</h3>
-        <div class="set-group">
-          <h3>身份验证</h3>
-          <button type="button" class="set-row verification-entry" id="btn-verification" aria-label="身份验证，未验证">
-            <span class="sn">身份验证<span class="sd">验证后仅保留脱敏信息</span></span>
-            <span><span class="verification-status" id="verification-status">未验证</span><span class="chev" aria-hidden="true">›</span></span>
-          </button>
-        </div>
         <div class="set-group">
           <h3>密钥指纹</h3>
           <p class="hint">本页装了两把验证公钥，下面是各自的指纹（由公钥算出的短编码）。把管理端设置页显示的指纹和这里对比：与任意一把逐字相同，就说明两边配套、那个管理端生成的登录码能登录；两把都不同，说明那个管理端用的是另一把私钥（换了浏览器、换了域名，或清缓存后重新设置过），它生成的登录码登不了本页。指纹和公钥可以放心查看、发送，它不是密码，也不是私钥。</p>
@@ -2571,6 +2574,13 @@ renderFood();
   }
   showLogin("");
 })();
+
+document.addEventListener("gesturestart", function (ev) {
+  ev.preventDefault();
+}, { passive: false });
+document.addEventListener("touchmove", function (ev) {
+  if (ev.touches && ev.touches.length > 1) ev.preventDefault();
+}, { passive: false });
 
 window.__rtReady = true;
 
